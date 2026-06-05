@@ -1,0 +1,813 @@
+# 요청된 기획서 보완 사항을 모두 반영하여 완벽하게 동작하는 홈페이지형 단일 HTML 파일을 생성합니다.
+
+updated_homepage_html = """<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARI 국어 서비스 도입 및 컨셉 기획안 (v1.3)</title>
+    <style>
+        /* 기본 디자인 시스템 정의 */
+        :root {
+            --primary-color: #0f172a;
+            --brand-color: #1e3a8a;
+            --brand-light: #3b82f6;
+            --accent-color: #4f46e5;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* 상단 고정 내비게이션 헤더 */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--brand-color) 100%);
+            color: #ffffff;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 16px 60px;
+            }
+        }
+
+        .logo-area {
+            text-align: center;
+        }
+        .logo-area h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+        .logo-area p {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        /* 내비게이션 탭 버튼 */
+        .nav-tabs {
+            display: flex;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 6px;
+            border-radius: 12px;
+            gap: 4px;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 12px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            background-color: #ffffff;
+            color: var(--brand-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        /* 메인 본문 영역 */
+        .main-content {
+            max-width: 1100px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 공통 카드 컴포넌트 */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        .card h2 {
+            font-size: 19px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* 상단 배너 */
+        .banner-quote {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 5px solid var(--brand-light);
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e40af;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        /* 근본적인 문제점 요약 박스 */
+        .problem-summary-box {
+            background-color: #fef2f2;
+            border: 1px solid #fee2e2;
+            border-left: 5px solid #ef4444;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+        .problem-summary-box h4 {
+            color: #991b1b;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .problem-summary-box p {
+            color: #7f1d1d;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        /* 설계 원칙 그리드 */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 14px;
+        }
+        @media (min-width: 768px) {
+            .principles-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        .principle-card {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .principle-card th, .principle-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .principle-card.p1 h4 { color: #0284c7; }
+        .principle-card.p2 h4 { color: #16a34a; }
+        .principle-card.p3 h4 { color: #2563eb; }
+        
+        .principle-card p {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        /* 학습 가이드라인 프로세스 바 */
+        .guideline-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: linear-gradient(135deg, #f5f3ff 0%, #eddfeff 100%);
+            border: 1px solid #ddd6fe;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+        }
+        @media (min-width: 900px) {
+            .guideline-flow {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+        .flow-step {
+            flex: 1;
+            background-color: #ffffff;
+            border: 1px solid #chd5e1;
+            padding: 12px 16px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            position: relative;
+        }
+        .flow-step .step-num {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .flow-step .step-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e1b4b;
+        }
+        .flow-arrow {
+            text-align: center;
+            color: #a78bfa;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        @media (min-width: 900px) {
+            .flow-arrow {
+                transform: rotate(0deg);
+                padding: 0 8px;
+            }
+        }
+
+        /* 테이블 구조 스타일 */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            text-align: left;
+            min-width: 650px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .bullet-list {
+            list-style: none;
+        }
+        .bullet-list li {
+            position: relative;
+            padding-left: 14px;
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+        .bullet-list li::before {
+            content: "•";
+            position: absolute;
+            left: 2px;
+            color: var(--brand-light);
+        }
+
+        .highlight-red { color: #b91c1c; font-weight: 700; }
+        .highlight-blue { color: #1e3a8a; font-weight: 700; }
+
+        /* 와이어프레임 디바이스 시뮬레이터 */
+        .simulator-container {
+            max-width: 440px;
+            margin: 20px auto;
+            border: 12px solid #0f172a;
+            border-radius: 32px;
+            background-color: #ffffff;
+            padding: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .sim-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .sim-btn-exit {
+            background-color: #f1f5f9;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .step-indicator {
+            background-color: #f5f3ff;
+            border: 1px solid #e0d5ff;
+            color: #5b21b6;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .block-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin: 10px 0 4px 0;
+        }
+
+        .grid-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .btn-option {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .btn-option.active {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        .reading-box {
+            border: 1px solid var(--border-color);
+            background-color: #fafafa;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            max-height: 110px;
+            overflow-y: auto;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .ai-critique-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            margin-top: 10px;
+        }
+
+        .stt-stream-pane {
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            min-height: 48px;
+        }
+
+        .cta-action {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13.5px;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .nav-tabs { border-radius: 8px; }
+            .tab-btn { font-size: 12px; padding: 10px 6px; }
+            .card { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>CARI 국어 서비스 기획안</h1>
+            <p>말로 생각을 규정하는 완벽한 인지 학습 플랫폼</p>
+        </div>
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="switchPage('bg-tab', this)">1. 도입 배경 및 방향</button>
+            <button class="tab-btn" onclick="switchPage('feature-tab', this)">2. 핵심 기능 제안</button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+        <section id="bg-tab" class="page-section active">
+            <div class="banner-quote">“수학이 수식의 논리라면, 국어는 글과 맥락의 논리입니다.”</div>
+            
+            <div class="card">
+                <h2>국어 학습의 문제점 진단 매트릭스</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>국어 하위권 학생 특징</th>
+                                <th>인지적 원인 및 한계</th>
+                                <th>필요 능력 및 해결 방향</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight-red">시간이 늘 부족함</td>
+                                <td>
+                                    <ul class="bullet-list">
+                                        <li>핵심 정보를 빠르게 선별하지 못함</li>
+                                        <li>중요하지 않은 부가 정보까지 동일한 비중으로 독해함</li>
+                                        <li>글의 거시적 구조를 활용하여 선독하지 못함</li>
+                                    </ul>
+                                </td>
+                                <td class="highlight-blue">중요한 정보를 실시간 선별하고 추출하는 능력</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-red">글을 읽고 세부사항을 기억하지 못해 재생독함</td>
+                                <td>
+                                    <ul class="bullet-list">
+                                        <li>읽어 내려가는 과정에서 정보를 논리적으로 구조화하지 못함</li>
+                                        <li>문단별 기능과 유기적 역할을 구분하지 못함</li>
+                                        <li>핵심 명제와 부가 정보의 구분을 혼동함</li>
+                                    </ul>
+                                </td>
+                                <td class="highlight-blue">글의 논리 구조를 능동적으로 파악하고 연결하는 능력</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-red">모르는 어휘가 많아 전반적 이해가 힘듦</td>
+                                <td>
+                                    <ul class="bullet-list">
+                                        <li>필수 평가원 개념어가 장기기억 속에 자동화되지 않음</li>
+                                        <li>읽는 과정에서 단어 해석 및 복원에 너무 많은 뇌세포 리소스 소요</li>
+                                    </ul>
+                                </td>
+                                <td class="highlight-blue">필수 개념어 자동화 및 기초 인지 부하의 완화</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-red">감으로 풀고 왜 정답인지 논리적 설명 불가</td>
+                                <td>
+                                    <ul class="bullet-list">
+                                        <li>객관적 근거 기반 사고 프로세스 훈련 결여</li>
+                                        <li>난이도가 격상하거나 매력적인 오답 선지가 출현하면 오답으로 직행</li>
+                                    </ul>
+                                </td>
+                                <td class="highlight-blue">오답을 정밀하게 분석하고 비판적으로 검증하는 능력</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="problem-summary-box">
+                    <h4>⚠️ 근본적인 문제점 요약</h4>
+                    <p>텍스트 정보를 논리적 근거 기반으로 처리하지 못하고, 직관이나 단편적인 부분적 지식에 의존하여 정답을 '감'으로 찍기 때문에 독해 발전이 멈추게 됩니다. 수학이 수식의 논리라면, 국어는 글과 맥락의 논리입니다.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>카리 국어의 3대 핵심 설계 원칙</h2>
+                <div class="principles-grid">
+                    <div class="principle-card p1">
+                        <h4>1. [독해 시각화]</h4>
+                        <p><strong>눈으로 읽는 수동적 학습 탈피:</strong> 지문의 문단 요약이나 핵심 문장을 말하게 함으로써 머릿속 사조와 사고 과정을 능동적으로 시각화하고 증명하게 유도합니다.</p>
+                    </div>
+                    <div class="principle-card p2">
+                        <h4>2. [논리 교정]</h4>
+                        <p><strong>주관적 감을 객관적 논리로 환원:</strong> 감으로 고르는 버릇을 치료하기 위해 지문 속 근거 문장을 직접 선택하게 하고 AI가 '왜 그렇게 생각하는지' 반문하여 무결성을 검증합니다.</p>
+                    </div>
+                    <div class="principle-card p3">
+                        <h4>3. [완벽 사고]</h4>
+                        <p><strong>헷갈리는 매력적 오답 선지의 완벽 소거:</strong> 단순히 정답만 맞히고 넘어가는 구조를 지양하며, 오답률이 높은 선지가 왜 틀렸는지 논리적 타당성을 직접 설명하여 '정답 같은 오답'을 발라내는 실력을 구축합니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>타겟 사용자별 니즈 및 솔루션 가치</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>주요 사용자 및 대상</th>
+                                <th>사용자 페르소나별 핵심 니즈</th>
+                                <th>카리 국어가 제공하는 가치</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight-blue" style="width: 20%;">성적이 정체된 학생</td>
+                                <td>공부량 대비 국어 점수가 안 오르고, 내 풀이와 사고 흐름이 완벽한지 실시간으로 확증받고 싶음.</td>
+                                <td><strong>실시간 사고 오류 교정</strong>을 통한 근거 기반 독해 습관 정착</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-blue">자기주도형 학부모</td>
+                                <td>논술 학원에 보내지 않아도 아이가 집에서 올바른 흐름으로 지문을 분석하는지, 약점은 뭔지 모니터링 원함.</td>
+                                <td>진도 및 취약 영역 요약 데이터가 탑재된 <strong>정밀 학습 리포트 제공</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-blue">전문 교육 강사</td>
+                                <td>학생별 맞춤 심화 지문을 매번 편집하고 채점하기 번거로우며, 수업 내용의 완전한 체화를 원함.</td>
+                                <td>국어 영역/수준별 학습 콘텐츠 제공 및 <strong>AI 코칭 보조 기반 가이드 지원</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="feature-tab" class="page-section">
+            
+            <div class="card">
+                <h2>카리 국어 학습 가이드라인 아키텍처</h2>
+                <div class="guideline-flow">
+                    <div class="flow-step">
+                        <span class="step-num">STEP 1</span>
+                        <span class="step-title">기초 체력 기르기<br><small style="color:#64748b; font-weight:600;">[개념어 자동화]</small></span>
+                    </div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-step">
+                        <span class="step-num">STEP 2</span>
+                        <span class="step-title">제대로 읽기<br><small style="color:#64748b; font-weight:600;">[독해 코칭]</small></span>
+                    </div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-step">
+                        <span class="step-num">STEP 3</span>
+                        <span class="step-title">정확히 판단하기<br><small style="color:#64748b; font-weight:600;">[오답 정밀 검증]</small></span>
+                    </div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-step">
+                        <span class="step-num">STEP 4</span>
+                        <span class="step-title">완벽 설명하기<br><small style="color:#64748b; font-weight:600;">[티칭 AI]</small></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>학습 세부 제안 매트릭스</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>기능명</th>
+                                <th>학습 단계</th>
+                                <th>기능별 목표 지향점</th>
+                                <th>성장 타겟 역량 인덱스</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight-blue">개념어 자동화</td>
+                                <td>1. 인식하기</td>
+                                <td>독해 스트리밍 과정에서 발생하는 구조적 인지 부담을 차단하는 기초 어휘 훈련</td>
+                                <td>개념어 인식 속도, 표현법 자동화, 기초 어휘 독해력</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-blue">독해 코칭</td>
+                                <td>2. 읽기</td>
+                                <td>글을 자의적으로 왜곡하지 않고 액티브하고 정교하게 쪼개어 읽는 습관 형성</td>
+                                <td>핵심 정보 필터링, 거시 단락 구조 파악력</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-blue">오답 정밀 검증</td>
+                                <td>3. 판단하기</td>
+                                <td>정오답 선지를 타당하고 명확하게 판별하는 메타인지 추론 회로 구성</td>
+                                <td>근거 추론 역량, 선지 타당성 변별력</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-blue">티칭 AI</td>
+                                <td>4. 설명하기</td>
+                                <td>자신의 생각과 도출 근거를 타인(AI)에게 직접 구어로 역설명하는 완전학습 유도</td>
+                                <td>설명 능력, 논리적 말하기, 자기 오류 점검 역량</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>국어 평가 영역 분류 및 핵심 사고 전략</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>대분류 영역</th>
+                                <th>세부 커리큘럼 아키텍처</th>
+                                <th>영역 관통 핵심 사고 전략</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="highlight-blue">문학</td>
+                                <td>현대시, 현대소설, 고전시가, 고전소설</td>
+                                <td>작품 고유 주제관 추적, 정서 및 태도 모델링, 표현법 및 장르 필수 개념어 마스터</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-blue">독서 (비문학)</td>
+                                <td>인문, 사회, 과학, 기술, 예술</td>
+                                <td>거시적 논리 분석독해, 연산 키워드 정보 추출, 문단 간 역할 관계 구조 매핑</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-blue">화법과 작문</td>
+                                <td>화법 이론, 작문 프로세스</td>
+                                <td>대화 맥락 파악, 발화 전략 분석, 글쓰기 계획서 수정 및 조건 충족도 판단</td>
+                            </tr>
+                            <tr>
+                                <td class="highlight-blue">언어와 매체</td>
+                                <td>학교 문법, 매체 텍스트학</td>
+                                <td>형태·문장 구조적 문법 핵심 암기 및 적용, 매체별 정보 전달 특성을 통한 풀이 타임 단축</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- <section id="wireframe-tab" class="page-section">
+            
+            <div class="card">
+                <h2>[화면 1] 학습 단원 설정 및 세션 빌더</h2>
+                <div class="simulator-container">
+                    <div class="sim-top">
+                        <span class="sim-btn-exit">이전</span>
+                        <strong>CARI 코칭 단원 빌더</strong>
+                        <span>100%</span>
+                    </div>
+                    <div class="step-indicator">지문 정독 ➔ 핵심 요약 ➔ 구조 파악 ➔ 문제 풀이</div>
+                    
+                    <div class="block-title">1. 영역 카테고리 선택</div>
+                    <div class="grid-options">
+                        <div class="btn-option active">인문·예술</div>
+                        <div class="btn-option">사회·문화</div>
+                        <div class="btn-option">과학·기술</div>
+                    </div>
+
+                    <div class="block-title">2. 학습 코칭 난이도 조절</div>
+                    <div class="grid-options">
+                        <div class="btn-option">하 (Lv.1)</div>
+                        <div class="btn-option active">중 (Lv.2)</div>
+                        <div class="btn-option">상 (Lv.3)</div>
+                    </div>
+
+                    <div class="block-title">📖 배치 지문 텍스트 미리보기</div>
+                    <div style="border: 1px dashed var(--accent-color); background-color:#faf9ff; padding:10px; border-radius:8px; font-size:11px; color:#555;">
+                        <strong>하이데거의 유물론·관념론 비판과 실존 방식</strong><br>
+                        "유물론은 세상의 본질이 물질이라 보고... 관념론은 세상의 본질이 정신이라..."
+                    </div>
+                    <div class="cta-action">학습 세션 돌입하기</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>[화면 2] 인텐시브 독해 및 실시간 AI 튜터링 가이드</h2>
+                <div class="simulator-container">
+                    <div class="sim-top">
+                        <span class="sim-btn-exit">나가기</span>
+                        <strong>[1단계] 지문 정독 모드</strong>
+                        <span style="color:var(--accent-color); font-weight:700;">다음단계</span>
+                    </div>
+                    <div class="reading-box">
+                        <strong>[제1문단]</strong> 주관적 관념론은 외부 세계가 인간의 의식 속에서만 존재한다고 규정한다. <span style="background-color:#ffe0e6; color:#c53030; font-weight:700;">하이데거는 이 두 입장을 모두 단호히 거부하였다.</span> 그는 세계 속물들의 의미가 세계와 고립된 주관에 의해 구성되는 것이 아니라고 설파하며 존재의 원초적 방식에 주목했다.
+                    </div>
+                    <div class="ai-critique-box">
+                        <div style="font-weight:700; color:#166534; margin-bottom:2px;">💬 AI 실시간 맥락 어시스트</div>
+                        <p style="font-size:11px; color:#15803d; line-height:1.4;">하이데거는 인간과 환경을 칼로 자르듯 분리할 수 없으며, 서로 관계를 맺으며 상호 작용하는 상태가 본질이라고 본 점에 주목해 보세요!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>[화면 3] 구술형 문단 압축 요약 데이터 수집 패널</h2>
+                <div class="simulator-container">
+                    <div class="sim-top">
+                        <span class="sim-btn-exit">이전</span>
+                        <strong>[2단계] 말로 요약하기 미션</strong>
+                        <span style="color:var(--accent-color); font-weight:700;">분석제출</span>
+                    </div>
+                    <div style="background-color:#eedfffe; color:#5b21b6; padding:6px; border-radius:6px; font-size:11px; font-weight:700; margin-bottom:8px; text-align:center;">
+                        🎯 필수 컴포넌트: 사조별 한계점 + 하이데거의 '관계성'
+                    </div>
+                    <div class="block-title">🎙️ 음성 인터페이스(STT) 입력 실시간 데이터</div>
+                    <div class="stt-stream-pane">
+                        "음... 하이데거는 물질 중심의 유물론이랑 정신 중심의 관념론을 다 비판했어요. 인간이랑 대상이 단절된 게 아니고 세상 안에서 <span style="color:var(--accent-color); font-weight:700;">유기적인 관계를 형성하는 방식</span>에 집중해야 된다고 요약했어요."
+                    </div>
+                    <div style="margin-top:8px; background-color:#f1f5f9; padding:8px; border-radius:6px; font-size:11px;">
+                        <span style="background-color:#dcfce7; color:#15803d; padding:2px 4px; border-radius:4px; font-weight:700;">AI 매핑 분석엔진 판정</span><br>
+                        철학적 대조 분석성 충족 | 대안 핵심 명제 결합성 100% 인지 완료. (적격)
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>[화면 4] 인지 독해 습관 완성형 성과 리포트</h2>
+                <div class="simulator-container">
+                    <div class="sim-top">
+                        <span>세션 완료</span>
+                        <strong>종합 독해 인지 습관 분석지</strong>
+                        <span style="color:var(--accent-color); font-weight:700;">저장</span>
+                    </div>
+                    <div style="text-align:center; padding:8px 0;">
+                        <div style="font-size:22px; margin-bottom:4px;">📊 ✨</div>
+                        <h4 style="font-size:13.5px; font-weight:700; margin-bottom:10px;">"정보의 경중을 완벽하게 가려 읽는 우수한 독해력입니다."</h4>
+                        <div style="text-align:left; background-color:#f8fafc; border:1px solid var(--border-color); padding:12px; border-radius:8px; font-size:11.5px; line-height:1.5;">
+                            • <strong style="color:#166534;">메타인지 분석 요인</strong>: 주관적 관념론과 유물론의 철학적 대조 개념 관계를 명확히 인지하고 정보 맵 가중치를 정확하게 설계했습니다.<br><br>
+                            • <strong style="color:#b45309;">개인 최적화 가이던스</strong>: 과학기술 지문 같이 인과관계 구조가 더욱 조밀하고 밀집된 텍스트 유형에서도 주어/목적어 위주로 요약 발화하는 훈련을 이어나가세요.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+        </section> -->
+    </main>
+
+    <script>
+        function switchPage(sectionId, currentButton) {
+            // 모든 섹션 숨김 처리
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => {
+                sec.classList.remove('active');
+            });
+
+            // 지정 섹션 활성화
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // 내비게이션 활성 스타일 스위칭
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            currentButton.classList.add('active');
+
+            // 화면 최상단 뷰 복원
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
